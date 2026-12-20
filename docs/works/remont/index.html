@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kuća Majstor — ремонт апартаментов в Баре, Будве и Херцег-Нови</title>
+  <meta name="description" content="Ремонт апартаментов под ключ в Баре, Будве и Херцег-Нови: ориентировочный расчёт онлайн, смета и сроки до начала работ. Концепт для портфолио.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Kuća Majstor · ремонт апартаментов в Черногории">
+  <meta property="og:description" content="Рассчитайте ориентировочную стоимость ремонта в Баре, Будве или Херцег-Нови. Концепт для портфолио.">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top wrap">
+    <div class="brand">
+      <b>Kuća Majstor</b>
+      <span class="note" data-i="badge">Концепт для портфолио</span>
+    </div>
+    <nav class="langs" aria-label="Язык / Language / Jezik">
+      <button type="button" data-lang="ru" aria-pressed="true" lang="ru">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      <button type="button" data-lang="me" aria-pressed="false" lang="sr-Latn-ME">ME</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div>
+        <p class="label" data-i="eyebrow">Бар · Будва · Херцег-Нови</p>
+        <h1 data-i="hero">Ремонт апартаментов в Черногории под ключ — к началу сезона</h1>
+        <p class="lead" data-i="sub"></p>
+        <div class="actions">
+          <a href="#calc" class="btn btn-primary" data-i="cta">Рассчитать стоимость</a>
+          <a href="#" class="btn btn-wa" data-wa data-i="wa">Написать в WhatsApp</a>
+        </div>
+      </div>
+      <div id="heroPair"></div>
+    </section>
+
+    <section class="wrap" id="calc" aria-labelledby="calcTitle">
+      <div class="calc">
+        <div class="calc-intro">
+          <p class="label" data-i="calcEyebrow"></p>
+          <h2 id="calcTitle" data-i="calcTitle"></h2>
+          <p data-i="calcSub"></p>
+          <div class="fields">
+            <label>
+              <span data-i="area"></span>
+              <input id="area" type="number" inputmode="numeric" min="15" max="500" step="1" value="45" aria-describedby="areaHint">
+              <small id="areaHint" data-i="areaHint"></small>
+            </label>
+            <label><span data-i="type"></span><select id="type"></select></label>
+            <label><span data-i="city"></span><select id="city"></select></label>
+            <label><span data-i="rush"></span><select id="rush"></select></label>
+          </div>
+        </div>
+        <div class="result" aria-live="polite">
+          <p class="label" data-i="estimate"></p>
+          <output class="price" id="price" for="area type city rush">— €</output>
+          <p data-i="disclaimer"></p>
+          <a href="#" class="btn btn-wa" id="sendCalc" data-i="send"></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="servicesTitle">
+      <div class="section-head">
+        <h2 id="servicesTitle" data-i="services"></h2>
+        <p data-i="servicesSub"></p>
+      </div>
+      <ol class="services" id="services"></ol>
+    </section>
+
+    <section class="section wrap" aria-labelledby="workTitle">
+      <div class="section-head">
+        <h2 id="workTitle" data-i="work"></h2>
+        <p data-i="workSub"></p>
+      </div>
+      <div class="examples" id="examples"></div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="stepsTitle">
+      <div class="section-head"><h2 id="stepsTitle" data-i="stepsTitle"></h2></div>
+      <ol class="steps" id="steps"></ol>
+    </section>
+
+    <section class="section wrap" aria-labelledby="faqTitle">
+      <div class="section-head"><h2 id="faqTitle" data-i="faqTitle"></h2></div>
+      <div class="faq" id="faq"></div>
+    </section>
+
+    <section class="section wrap" id="contact" aria-labelledby="contactTitle">
+      <div class="contact">
+        <div>
+          <h2 id="contactTitle" data-i="contact"></h2>
+          <p data-i="contactSub"></p>
+        </div>
+        <div class="contact-links">
+          <span class="phone">+382 00 000 000</span>
+          <div class="actions">
+            <a href="#" class="btn btn-wa" data-wa>WhatsApp</a>
+            <a href="#contact" class="btn btn-ghost" data-i="viberPlaceholder"></a>
+            <a href="#contact" class="btn btn-ghost" data-i="telegramPlaceholder"></a>
+          </div>
+          <p class="note" data-i="placeholderNote"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap note">
+    <span>Kuća Majstor · <span data-i="badge">Концепт для портфолио</span></span>
+    <span>Bar · Budva · Herceg Novi</span>
+  </footer>
+
+  <script src="texts.js"></script>
+  <script src="i18n.js"></script>
+</body>
+</html>

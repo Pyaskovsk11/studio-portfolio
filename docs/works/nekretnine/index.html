@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primorje Nekretnine — квартиры и дома у моря в Черногории (концепт)</title>
+<meta name="description" content="Концепт сайта агентства недвижимости: квартиры и дома в Баре, Будве и Тивате, каталог с фильтром, калькулятор расходов покупателя, удалённая сделка шаг за шагом." data-i18n-attr="content:_desc">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Primorje Nekretnine — квартиры у моря в Черногории" data-i18n-attr="content:_og_title">
+<meta property="og:description" content="Квартиры и дома в Баре, Будве и Тивате: каталог, расчёт расходов, покупка на расстоянии. Концепт для портфолио." data-i18n-attr="content:_og_desc">
+<meta property="og:image" content="screenshots/desktop-1440.png">
+<meta name="theme-color" content="#123247">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23123247'/%3E%3Cpath d='M7 17 16 9l9 8v8H7Z' fill='%23f4efe6'/%3E%3Cpath d='M5 26c3 0 3-2 6-2s3 2 5 2 3-2 6-2 3 2 5 2' stroke='%23e0b867' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#catalog" data-i18n="skip">К каталогу</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true"></span>Primorje <b>Nekretnine</b></a>
+    <div class="langs" role="group" aria-label="Язык" data-i18n-attr="aria-label:_langs">
+      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="me" aria-pressed="false">ME</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <p class="badge" data-i18n="badge">Концепт для портфолио</p>
+      <h1 data-i18n="hero_title">Квартиры и дома у моря в Баре, Будве и Тивате</h1>
+      <p class="lead" data-i18n="hero_text">Покупка и долгосрочная аренда, даже если вы пока в другой стране: покажем объект по видео, проверим документы и проведём через нотариуса.</p>
+    </div>
+    <div class="search">
+      <form class="filters" id="filters" onsubmit="return false" aria-label="Поиск объектов" data-i18n-attr="aria-label:f_label">
+        <label><span data-i18n="f_city">Город</span>
+          <select name="city">
+            <option value="" data-i18n="f_any">Любой</option>
+            <option value="bar" data-i18n="city_bar">Бар</option>
+            <option value="budva" data-i18n="city_budva">Будва</option>
+            <option value="tivat" data-i18n="city_tivat">Тиват</option>
+          </select>
+        </label>
+        <label><span data-i18n="f_type">Тип</span>
+          <select name="type">
+            <option value="" data-i18n="f_any">Любой</option>
+            <option value="flat" data-i18n="type_flat">Квартира</option>
+            <option value="house" data-i18n="type_house">Дом</option>
+          </select>
+        </label>
+        <label><span data-i18n="f_price">Цена до</span>
+          <select name="max">
+            <option value="" data-i18n="f_nolimit">Без ограничения</option>
+            <option value="150000">150&nbsp;000&nbsp;€</option>
+            <option value="250000">250 000 €</option>
+            <option value="350000">350 000 €</option>
+          </select>
+        </label>
+      </form>
+      <div class="actions">
+        <a class="btn primary" href="#catalog"><span data-i18n="btn_pick">Показать объекты</span><span id="show-n"></span></a>
+        <a class="btn wa" data-wa href="https://wa.me/38200000000" target="_blank" rel="noopener" data-i18n="btn_wa">Написать в WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block wrap" id="catalog" tabindex="-1">
+  <h2 data-i18n="cat_h">Объекты</h2>
+  <p class="count" id="count" aria-live="polite"></p>
+  <p class="note" data-i18n="cat_note">Все карточки — примеры для демонстрации: адреса, цены и иллюстрации условные.</p>
+  <ul class="cards" id="cards"></ul>
+</section>
+
+<section class="block wrap" id="calc">
+  <h2 data-i18n="calc_h">Сколько уйдёт сверх цены</h2>
+  <p class="note" data-i18n="calc_note">Расчёт примерный. Налог на перевод собственности прогрессивный: 3 % до 150&nbsp;000&nbsp;€, 5 % с части до 500&nbsp;000&nbsp;€, 6 % сверх. Ставки нотариуса и агентства условные. При покупке новостройки у застройщика вместо этого налога в цене обычно НДС. Точные суммы к дате сделки подтвердят нотариус и юрист.</p>
+  <div class="calc">
+    <form class="calc-in" id="calcForm" onsubmit="return false">
+      <label for="price" data-i18n="calc_price">Цена объекта, €</label>
+      <input id="price" name="price" type="number" inputmode="numeric" min="0" max="100000000" step="1000" value="180000">
+      <label class="check"><input type="checkbox" name="newbuild"> <span data-i18n="calc_new">Новостройка от застройщика</span></label>
+    </form>
+    <dl class="calc-out" aria-live="polite">
+      <div><dt data-i18n="calc_tax">Налог на перевод собственности, <span class="nw">3–6&nbsp;%</span></dt><dd id="c-tax"></dd></div>
+      <div><dt data-i18n="calc_notary">Нотариус, ≈ 0,5 %</dt><dd id="c-notary"></dd></div>
+      <div><dt data-i18n="calc_agency">Агентство, 3 %</dt><dd id="c-agency"></dd></div>
+      <div class="sum"><dt data-i18n="calc_total">Итого к цене</dt><dd id="c-extra"></dd></div>
+      <div class="sum big"><dt data-i18n="calc_all">Всего с ценой</dt><dd id="c-total"></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="block wrap" id="steps">
+  <h2 data-i18n="st_h">Как проходит сделка, если вы не в Черногории</h2>
+  <ol class="steps">
+    <li><h3 data-i18n="st1_h">Подбор</h3><p data-i18n="st1_p">Обсуждаем бюджет, город и задачи — жить, сдавать или и то и другое. Присылаем варианты, которые прошли первичный отбор.</p></li>
+    <li><h3 data-i18n="st2_h">Видеопросмотр</h3><p data-i18n="st2_p">Проходим по квартире с камерой в прямом эфире: вид из окна, двор, соседний дом, дорога до пляжа. Задавайте любые вопросы.</p></li>
+    <li><h3 data-i18n="st3_h">Проверка документов</h3><p data-i18n="st3_p">Смотрим выписку из кадастра (list nepokretnosti), обременения, разрешения на строительство и долги по коммуналке.</p></li>
+    <li><h3 data-i18n="st4_h">Договор у нотариуса</h3><p data-i18n="st4_p">Подписываете лично или по доверенности. Договор с переводом на ваш язык, деньги идут через банк.</p></li>
+    <li><h3 data-i18n="st5_h">Ключи</h3><p data-i18n="st5_p">Регистрируем право собственности, переоформляем счета за свет и воду, передаём ключи — вам или управляющему.</p></li>
+  </ol>
+</section>
+
+<section class="block wrap" id="faq">
+  <h2 data-i18n="faq_h">Частые вопросы</h2>
+  <div class="faq">
+    <details><summary data-i18n="q1">Даёт ли покупка недвижимости ВНЖ?</summary><p data-i18n="a1">Владение недвижимостью может быть основанием для временного вида на жительство — обычно на год, с возможностью продления. Это не гарантия: решение принимает МВД, а требования меняются. Гражданство покупка не даёт. Перед подачей уточняйте условия у юриста.</p></details>
+    <details><summary data-i18n="q2">Может ли иностранец купить квартиру?</summary><p data-i18n="a2">Как правило, да: квартиру или дом иностранец может оформить на себя. Ограничения касаются сельхозземли, лесов и некоторых других участков — если объект с землёй, юрист проверит это до задатка.</p></details>
+    <details><summary data-i18n="q3">Можно ли купить, не приезжая?</summary><p data-i18n="a3">Обычно да. Вы оформляете доверенность у нотариуса в своей стране с апостилем, её переводят, и договор подписывает доверенное лицо. Деньги переводятся со счёта на счёт. Текст доверенности заранее согласуйте с юристом.</p></details>
+    <details><summary data-i18n="q4">Можно ли сдавать квартиру после покупки?</summary><p data-i18n="a4">Можно. Для посуточной сдачи нужна регистрация в муниципалитете и туристическая такса, для долгосрочной — договор с арендатором. Доход облагается налогом: ставку уточните у бухгалтера.</p></details>
+    <details><summary data-i18n="q5">Какие налоги платит владелец?</summary><p data-i18n="a5">При покупке на вторичном рынке — налог на перевод собственности (<span class="nw">3–6&nbsp;%</span>, см. калькулятор выше). Дальше — ежегодный налог на недвижимость, его ставку задаёт муниципалитет. Актуальные цифры к дате сделки уточняйте у юриста или бухгалтера.</p></details>
+  </div>
+</section>
+
+<section class="block wrap contact" id="contact">
+  <h2 data-i18n="ct_h">Контакты</h2>
+  <p data-i18n="ct_p">Напишите, что ищете: город, бюджет, жить или сдавать. Ответим с подборкой.</p>
+  <div class="actions">
+    <a class="btn wa" data-wa href="https://wa.me/38200000000" target="_blank" rel="noopener" data-i18n="btn_wa">Написать в WhatsApp</a>
+  </div>
+  <ul class="contacts">
+    <li><span data-i18n="ct_phone">Телефон</span>: <a href="tel:+38200000000">+382 00 000 000</a></li>
+    <li>E-mail: <a href="mailto:info@example.com">info@example.com</a></li>
+    <li><span data-i18n="ct_addr_l">Офис</span>: <span data-i18n="ct_addr">Бар, адрес-заглушка</span></li>
+  </ul>
+  <p class="note" data-i18n="ct_stub">Номер, почта и адрес — заглушки концепта.</p>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><p><b>Primorje Nekretnine</b> · <span data-i18n="foot">Концепт для портфолио, не реальное агентство. Объекты, цены и контакты условные.</span></p></div>
+</footer>
+
+<a class="wa-float" data-wa href="https://wa.me/38200000000" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" data-i18n-attr="aria-label:btn_wa"></a>
+
+<dialog class="modal" id="modal" aria-labelledby="m-title">
+  <div class="m-in">
+    <button type="button" class="m-close" id="m-close" aria-label="Закрыть" data-i18n-attr="aria-label:close">×</button>
+    <div class="m-gallery">
+      <img id="m-img" src="img/flat.svg" width="600" height="400" alt="">
+      <div class="thumbs" id="m-thumbs" role="group" aria-label="Виды" data-i18n-attr="aria-label:views"></div>
+      <p class="concept" data-i18n="concept">Концепт · не реальный объект</p>
+    </div>
+    <div class="m-body">
+      <h3 id="m-title"></h3>
+      <p id="m-desc"></p>
+      <dl class="specs" id="m-specs"></dl>
+      <a class="btn wa" id="m-wa" href="https://wa.me/38200000000" target="_blank" rel="noopener" data-i18n="btn_view">Запросить просмотр</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="texts.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
